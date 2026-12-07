@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="./css/style.css" type="text/css" />
+    <link rel="stylesheet" href="./css/variables.css" type="text/css" />
+    <link rel="stylesheet" href="./css/programs.css" type="text/css" />
+    <script src="./js/script.js" defer type="text/javascript"></script>
     <title>오후세시 책방</title>
     <meta
       name="description"
@@ -333,6 +337,556 @@
               </figure>
             </article>
           </div>
+          <section
+            class="programs"
+            id="events"
+            aria-labelledby="programs-title"
+          >
+            <div class="programs-inner">
+              <header class="programs-head">
+                <p class="programs-eyebrow">12월의 오후세시</p>
+                <h2 class="programs-title" id="programs-title">
+                  책방에서 <mark>함께</mark> 보내는 오후
+                </h2>
+                <p class="programs-lead">
+                  낭독회부터 손글씨 카드 쓰기까지. 마음 가는 모임을 골라 보세요.
+                </p>
+              </header>
+
+              <div class="tabs">
+                <div class="tablist">
+                  <button class="tab active" type="button" data-tab="reading">
+                    <span class="tab-name">낭독회</span>
+                    <span class="tab-count" aria-hidden="true">2</span>
+                  </button>
+                  <button class="tab" type="button" data-tab="talk">
+                    <span class="tab-name">북토크</span>
+                    <span class="tab-count" aria-hidden="true">2</span>
+                  </button>
+                  <button class="tab" type="button" data-tab="club">
+                    <span class="tab-name">독서모임</span>
+                    <span class="tab-count" aria-hidden="true">2</span>
+                  </button>
+                  <button class="tab" type="button" data-tab="class">
+                    <span class="tab-name">클래스</span>
+                    <span class="tab-count" aria-hidden="true">2</span>
+                  </button>
+                </div>
+
+                <section class="tab-content active" data-content="reading">
+                  <header class="panel-head">
+                    <h3 class="panel-title">
+                      소리 내어 읽고, 가만히 듣는 시간
+                    </h3>
+                    <p class="panel-desc">
+                      책방 문을 연 오후에 책을 읽어 드려요. 듣기만 해도
+                      괜찮아요.
+                    </p>
+                  </header>
+                  <ul class="event-list">
+                    <li>
+                      <article class="event-card" data-category="reading">
+                        <time class="event-date" datetime="2026-12-12">
+                          <span class="event-month">12월</span>
+                          <span class="event-day">12</span>
+                          <span class="event-week">토</span>
+                        </time>
+                        <header class="event-head">
+                          <p class="event-status" data-state="open">모집중</p>
+                          <h4 class="event-title">오후 세 시의 낭독</h4>
+                        </header>
+                        <ul class="event-meta">
+                          <li>15:00–16:00</li>
+                          <li>1층 큰 책상</li>
+                          <li>무료</li>
+                        </ul>
+                        <button
+                          class="pbtn pbtn-ghost event-open"
+                          type="button"
+                          data-event-id="reading-1"
+                          data-category="reading"
+                          data-category-label="낭독회"
+                          data-state="open"
+                          data-state-label="모집중"
+                          data-title="오후 세 시의 낭독"
+                          data-date="12월 12일 (토)"
+                          data-time="15:00–16:00"
+                          data-place="1층 큰 책상"
+                          data-fee="무료"
+                          data-seats="12명"
+                          data-desc="책방 문을 여는 시간에 맞춰 책방지기가 짧은 글 두 편을 읽어 드려요. 차 한 잔 들고 자리에 앉아 듣기만 해도 좋아요."
+                          aria-haspopup="dialog"
+                          aria-controls="event-modal"
+                        >
+                          자세히 보기<span class="visually-hidden">
+                            – 오후 세 시의 낭독</span
+                          >
+                        </button>
+                      </article>
+                    </li>
+                    <li>
+                      <article
+                        class="event-card is-closed"
+                        data-category="reading"
+                      >
+                        <time class="event-date" datetime="2026-12-24">
+                          <span class="event-month">12월</span>
+                          <span class="event-day">24</span>
+                          <span class="event-week">목</span>
+                        </time>
+                        <header class="event-head">
+                          <p class="event-status" data-state="closed">마감</p>
+                          <h4 class="event-title">크리스마스이브 밤 낭독회</h4>
+                        </header>
+                        <ul class="event-meta">
+                          <li>19:00–20:30</li>
+                          <li>2층 다락</li>
+                          <li>8,000원 (차 포함)</li>
+                        </ul>
+                        <button
+                          class="pbtn pbtn-ghost event-open"
+                          type="button"
+                          data-event-id="reading-2"
+                          data-category="reading"
+                          data-category-label="낭독회"
+                          data-state="closed"
+                          data-state-label="마감"
+                          data-title="크리스마스이브 밤 낭독회"
+                          data-date="12월 24일 (목)"
+                          data-time="19:00–20:30"
+                          data-place="2층 다락"
+                          data-fee="8,000원 (차 포함)"
+                          data-seats="10명"
+                          data-desc="촛불만 켜 두고 편지 형식의 글을 돌아가며 읽어요. 따뜻한 차와 작은 간식이 준비돼요."
+                          aria-haspopup="dialog"
+                          aria-controls="event-modal"
+                        >
+                          자세히 보기<span class="visually-hidden">
+                            – 크리스마스이브 밤 낭독회</span
+                          >
+                        </button>
+                      </article>
+                    </li>
+                  </ul>
+                </section>
+
+                <section class="tab-content" data-content="talk">
+                  <header class="panel-head">
+                    <h3 class="panel-title">책을 쓴 사람과 나누는 이야기</h3>
+                    <p class="panel-desc">
+                      저자와 가까운 거리에서 이야기하고, 마지막엔 사인도 받아요.
+                    </p>
+                  </header>
+                  <ul class="event-list">
+                    <li>
+                      <article class="event-card" data-category="talk">
+                        <time class="event-date" datetime="2026-12-19">
+                          <span class="event-month">12월</span>
+                          <span class="event-day">19</span>
+                          <span class="event-week">토</span>
+                        </time>
+                        <header class="event-head">
+                          <p class="event-status" data-state="few">마감 임박</p>
+                          <h4 class="event-title">
+                            『늦가을 산문』 저자와 함께 걷는 오후
+                          </h4>
+                        </header>
+                        <ul class="event-meta">
+                          <li>16:00–17:30</li>
+                          <li>1층 큰 책상</li>
+                          <li>12,000원 (음료 포함)</li>
+                        </ul>
+                        <button
+                          class="pbtn pbtn-ghost event-open"
+                          type="button"
+                          data-event-id="talk-1"
+                          data-category="talk"
+                          data-category-label="북토크"
+                          data-state="few"
+                          data-state-label="마감 임박"
+                          data-title="『늦가을 산문』 저자와 함께 걷는 오후"
+                          data-date="12월 19일 (토)"
+                          data-time="16:00–17:30"
+                          data-place="1층 큰 책상"
+                          data-fee="12,000원 (음료 포함)"
+                          data-seats="20명"
+                          data-desc="산문집 『늦가을 산문』을 쓴 김○○ 작가와 글이 만들어진 산책길 이야기를 나눠요. 사인회는 북토크 뒤에 이어져요."
+                          aria-haspopup="dialog"
+                          aria-controls="event-modal"
+                        >
+                          자세히 보기<span class="visually-hidden">
+                            – 『늦가을 산문』 저자와 함께 걷는 오후</span
+                          >
+                        </button>
+                      </article>
+                    </li>
+                    <li>
+                      <article class="event-card" data-category="talk">
+                        <time class="event-date" datetime="2026-12-30">
+                          <span class="event-month">12월</span>
+                          <span class="event-day">30</span>
+                          <span class="event-week">수</span>
+                        </time>
+                        <header class="event-head">
+                          <p class="event-status" data-state="open">모집중</p>
+                          <h4 class="event-title">『서른 장의 편지』 북토크</h4>
+                        </header>
+                        <ul class="event-meta">
+                          <li>19:30–21:00</li>
+                          <li>2층 다락</li>
+                          <li>12,000원 (음료 포함)</li>
+                        </ul>
+                        <button
+                          class="pbtn pbtn-ghost event-open"
+                          type="button"
+                          data-event-id="talk-2"
+                          data-category="talk"
+                          data-category-label="북토크"
+                          data-state="open"
+                          data-state-label="모집중"
+                          data-title="『서른 장의 편지』 북토크"
+                          data-date="12월 30일 (수)"
+                          data-time="19:30–21:00"
+                          data-place="2층 다락"
+                          data-fee="12,000원 (음료 포함)"
+                          data-seats="16명"
+                          data-desc="편지로 엮은 책 『서른 장의 편지』의 저자 이○○ 작가와, 보내지 못한 편지에 대해 이야기해요."
+                          aria-haspopup="dialog"
+                          aria-controls="event-modal"
+                        >
+                          자세히 보기<span class="visually-hidden">
+                            – 『서른 장의 편지』 북토크</span
+                          >
+                        </button>
+                      </article>
+                    </li>
+                  </ul>
+                </section>
+
+                <section class="tab-content" data-content="club">
+                  <header class="panel-head">
+                    <h3 class="panel-title">같은 책상에서 각자, 또 함께</h3>
+                    <p class="panel-desc">
+                      말이 많지 않아도 괜찮은 모임이에요. 읽는 시간이 길어요.
+                    </p>
+                  </header>
+                  <ul class="event-list">
+                    <li>
+                      <article class="event-card" data-category="club">
+                        <time class="event-date" datetime="2026-12-16">
+                          <span class="event-month">12월</span>
+                          <span class="event-day">16</span>
+                          <span class="event-week">수</span>
+                        </time>
+                        <header class="event-head">
+                          <p class="event-status" data-state="open">모집중</p>
+                          <h4 class="event-title">밑줄 긋는 밤</h4>
+                        </header>
+                        <ul class="event-meta">
+                          <li>19:30–21:00</li>
+                          <li>2층 다락</li>
+                          <li>5,000원 (차 포함)</li>
+                        </ul>
+                        <button
+                          class="pbtn pbtn-ghost event-open"
+                          type="button"
+                          data-event-id="club-1"
+                          data-category="club"
+                          data-category-label="독서모임"
+                          data-state="open"
+                          data-state-label="모집중"
+                          data-title="밑줄 긋는 밤"
+                          data-date="12월 16일 (수)"
+                          data-time="19:30–21:00"
+                          data-place="2층 다락"
+                          data-fee="5,000원 (차 포함)"
+                          data-seats="6명"
+                          data-desc="각자 이번 달에 읽은 책에서 밑줄 친 문장을 하나씩 소개해요. 끝까지 읽지 못한 책도 괜찮아요."
+                          aria-haspopup="dialog"
+                          aria-controls="event-modal"
+                        >
+                          자세히 보기<span class="visually-hidden">
+                            – 밑줄 긋는 밤</span
+                          >
+                        </button>
+                      </article>
+                    </li>
+                    <li>
+                      <article class="event-card" data-category="club">
+                        <time class="event-date" datetime="2026-12-20">
+                          <span class="event-month">12월</span>
+                          <span class="event-day">20</span>
+                          <span class="event-week">일</span>
+                        </time>
+                        <header class="event-head">
+                          <p class="event-status" data-state="few">마감 임박</p>
+                          <h4 class="event-title">플레이리스트 독서회</h4>
+                        </header>
+                        <ul class="event-meta">
+                          <li>15:00–17:00</li>
+                          <li>1층 큰 책상</li>
+                          <li>무료</li>
+                        </ul>
+                        <button
+                          class="pbtn pbtn-ghost event-open"
+                          type="button"
+                          data-event-id="club-2"
+                          data-category="club"
+                          data-category-label="독서모임"
+                          data-state="few"
+                          data-state-label="마감 임박"
+                          data-title="플레이리스트 독서회"
+                          data-date="12월 20일 (일)"
+                          data-time="15:00–17:00"
+                          data-place="1층 큰 책상"
+                          data-fee="무료"
+                          data-seats="8명"
+                          data-desc="읽고 있는 책과 어울리는 곡을 한 곡씩 가져와 함께 들으며 각자 조용히 읽는 시간이에요. 마지막 30분은 오늘의 책과 곡을 나눠요."
+                          aria-haspopup="dialog"
+                          aria-controls="event-modal"
+                        >
+                          자세히 보기<span class="visually-hidden">
+                            – 플레이리스트 독서회</span
+                          >
+                        </button>
+                      </article>
+                    </li>
+                  </ul>
+                </section>
+
+                <section class="tab-content" data-content="class">
+                  <header class="panel-head">
+                    <h3 class="panel-title">손으로 만드는 책방의 물건</h3>
+                    <p class="panel-desc">
+                      책방에서 쓰는 카드와 책갈피를 직접 만들어 봐요.
+                    </p>
+                  </header>
+                  <ul class="event-list">
+                    <li>
+                      <article class="event-card" data-category="class">
+                        <time class="event-date" datetime="2026-12-13">
+                          <span class="event-month">12월</span>
+                          <span class="event-day">13</span>
+                          <span class="event-week">일</span>
+                        </time>
+                        <header class="event-head">
+                          <p class="event-status" data-state="open">모집중</p>
+                          <h4 class="event-title">손글씨 추천 카드 쓰기</h4>
+                        </header>
+                        <ul class="event-meta">
+                          <li>15:00–16:30</li>
+                          <li>1층 큰 책상</li>
+                          <li>10,000원 (재료비 포함)</li>
+                        </ul>
+                        <button
+                          class="pbtn pbtn-ghost event-open"
+                          type="button"
+                          data-event-id="class-1"
+                          data-category="class"
+                          data-category-label="클래스"
+                          data-state="open"
+                          data-state-label="모집중"
+                          data-title="손글씨 추천 카드 쓰기"
+                          data-date="12월 13일 (일)"
+                          data-time="15:00–16:30"
+                          data-place="1층 큰 책상"
+                          data-fee="10,000원 (재료비 포함)"
+                          data-seats="8명"
+                          data-desc="책방 서가에 꽂히는 추천 카드를 직접 써 봐요. 좋아하는 책 한 권을 한 문장으로 소개하면, 완성한 카드는 서가에 한 달 동안 꽂아 둬요."
+                          aria-haspopup="dialog"
+                          aria-controls="event-modal"
+                        >
+                          자세히 보기<span class="visually-hidden">
+                            – 손글씨 추천 카드 쓰기</span
+                          >
+                        </button>
+                      </article>
+                    </li>
+                    <li>
+                      <article class="event-card" data-category="class">
+                        <time class="event-date" datetime="2026-12-26">
+                          <span class="event-month">12월</span>
+                          <span class="event-day">26</span>
+                          <span class="event-week">토</span>
+                        </time>
+                        <header class="event-head">
+                          <p class="event-status" data-state="open">모집중</p>
+                          <h4 class="event-title">나만의 책갈피 만들기</h4>
+                        </header>
+                        <ul class="event-meta">
+                          <li>16:00–17:30</li>
+                          <li>2층 다락</li>
+                          <li>15,000원 (재료비 포함)</li>
+                        </ul>
+                        <button
+                          class="pbtn pbtn-ghost event-open"
+                          type="button"
+                          data-event-id="class-2"
+                          data-category="class"
+                          data-category-label="클래스"
+                          data-state="open"
+                          data-state-label="모집중"
+                          data-title="나만의 책갈피 만들기"
+                          data-date="12월 26일 (토)"
+                          data-time="16:00–17:30"
+                          data-place="2층 다락"
+                          data-fee="15,000원 (재료비 포함)"
+                          data-seats="10명"
+                          data-desc="종이와 리본, 도장으로 하나뿐인 책갈피를 만들어요. 새해에 읽을 책에 끼워 두기 좋아요."
+                          aria-haspopup="dialog"
+                          aria-controls="event-modal"
+                        >
+                          자세히 보기<span class="visually-hidden">
+                            – 나만의 책갈피 만들기</span
+                          >
+                        </button>
+                      </article>
+                    </li>
+                  </ul>
+                </section>
+              </div>
+
+              <p class="programs-note">일정과 가격은 연습용 예시예요.</p>
+            </div>
+          </section>
+
+          <!-- 이벤트 모달: 처음엔 닫혀 있어요 (open 속성이 없을 때) -->
+          <dialog
+            class="event-modal"
+            id="event-modal"
+            aria-labelledby="modal-title"
+            aria-describedby="modal-desc"
+            data-category="reading"
+          >
+            <article class="modal-card">
+              <header class="modal-head">
+                <div class="modal-meta">
+                  <p class="modal-category" id="modal-category">낭독회</p>
+                  <p class="event-status" id="modal-status" data-state="open">
+                    모집중
+                  </p>
+                </div>
+                <h3 class="modal-title" id="modal-title">오후 세 시의 낭독</h3>
+                <button
+                  class="modal-close"
+                  type="button"
+                  data-modal-close
+                  aria-label="이벤트 창 닫기"
+                ></button>
+              </header>
+
+              <dl class="modal-info">
+                <div>
+                  <dt>날짜</dt>
+                  <dd id="modal-date">12월 12일 (토)</dd>
+                </div>
+                <div>
+                  <dt>시간</dt>
+                  <dd id="modal-time">15:00–16:00</dd>
+                </div>
+                <div>
+                  <dt>장소</dt>
+                  <dd id="modal-place">1층 큰 책상</dd>
+                </div>
+                <div>
+                  <dt>참가비</dt>
+                  <dd id="modal-fee">무료</dd>
+                </div>
+                <div>
+                  <dt>모집 인원</dt>
+                  <dd id="modal-seats">12명</dd>
+                </div>
+              </dl>
+
+              <section class="modal-body" aria-label="행사 소개">
+                <p class="modal-desc" id="modal-desc">
+                  책방 문을 여는 시간에 맞춰 책방지기가 짧은 글 두 편을 읽어
+                  드려요. 차 한 잔 들고 자리에 앉아 듣기만 해도 좋아요.
+                </p>
+                <aside class="modal-notes" aria-labelledby="modal-notes-title">
+                  <h4 class="modal-notes-title" id="modal-notes-title">
+                    신청 전에 확인해 주세요
+                  </h4>
+                  <ul>
+                    <li>
+                      신청은 선착순이고, 모집이 끝나면 대기 신청을 받아요.
+                    </li>
+                    <li>취소는 행사 하루 전까지 알려 주세요.</li>
+                    <li>책은 현장에서 구입하거나 가져오셔도 돼요.</li>
+                  </ul>
+                </aside>
+              </section>
+
+              <form class="apply-form" id="apply-form" novalidate>
+                <fieldset>
+                  <legend class="apply-legend">참가 신청</legend>
+                  <div class="apply-fields">
+                    <p class="field">
+                      <label for="apply-name">이름</label>
+                      <input
+                        id="apply-name"
+                        name="name"
+                        type="text"
+                        autocomplete="name"
+                        placeholder="홍길동"
+                        required
+                        aria-describedby="apply-name-msg"
+                      />
+                      <small class="field-msg" id="apply-name-msg"
+                        >이름을 입력해 주세요.</small
+                      >
+                    </p>
+                    <p class="field">
+                      <label for="apply-people">인원</label>
+                      <select id="apply-people" name="people">
+                        <option value="1">1명</option>
+                        <option value="2">2명</option>
+                        <option value="3">3명</option>
+                      </select>
+                      <small class="field-msg" id="apply-people-msg"
+                        >인원을 선택해 주세요.</small
+                      >
+                    </p>
+                    <p class="field field-wide">
+                      <label for="apply-contact">연락처</label>
+                      <input
+                        id="apply-contact"
+                        name="contact"
+                        type="tel"
+                        inputmode="tel"
+                        autocomplete="tel"
+                        placeholder="010-0000-0000"
+                        required
+                        aria-describedby="apply-contact-msg"
+                      />
+                      <small class="field-msg" id="apply-contact-msg"
+                        >연락처를 010-0000-0000 형식으로 입력해 주세요.</small
+                      >
+                    </p>
+                  </div>
+                </fieldset>
+
+                <p class="form-msg" id="apply-msg" role="status"></p>
+
+                <footer class="modal-actions">
+                  <button
+                    class="pbtn pbtn-ghost"
+                    type="button"
+                    data-modal-close
+                  >
+                    닫기
+                  </button>
+                  <button
+                    class="pbtn pbtn-primary"
+                    type="submit"
+                    id="apply-submit"
+                  >
+                    신청하기
+                  </button>
+                </footer>
+              </form>
+            </article>
+          </dialog>
         </div>
       </section>
 
@@ -363,6 +917,5 @@
         <p>연습용으로 만든 가상의 브랜드입니다.</p>
       </div>
     </footer>
-    <script src="./scripts/main.js" defer></script>
   </body>
 </html>
