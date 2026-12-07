@@ -1,0 +1,875 @@
+/* css/programs.css — 이벤트 탭 메뉴 + 이벤트 모달 (JS 없이 디자인만)
+   사용법: index.html에서 style.css 다음 줄에 이 파일을 연결해요.
+   <link rel="stylesheet" href="./css/programs.css">
+   사용하는 변수: variables.css의 --c-*, --sp-*, --fs-*, --radius-*, --shadow-soft, --ff-*, --ease, --container, --gutter */
+
+/* ---------- 이 파일만 따로 써도 깨지지 않게 하는 최소 리셋 (특이도 0) ---------- */
+:where(.programs, .event-modal) {
+  & *,
+  & *::before,
+  & *::after {
+    box-sizing: border-box;
+  }
+
+  & :is(h2, h3, h4, p, dl, dd, fieldset) {
+    margin: 0;
+  }
+
+  & legend {
+    margin: 0;
+    padding: 0;
+  }
+
+  & :is(ul, ol) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  & fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  & :is(button, input, select) {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+/* 카테고리별 포인트 컬러: 탭, 카드, 모달이 같은 규칙을 써요 */
+:is(.tab, .event-card, .event-modal) {
+  --cat: var(--c-yellow);
+  --on-cat: var(--c-ink);
+
+  &[data-category="talk"],
+  &[data-tab="talk"] {
+    --cat: var(--c-blue);
+    --on-cat: var(--c-paper);
+  }
+
+  &[data-category="club"],
+  &[data-tab="club"] {
+    --cat: var(--c-coral);
+    --on-cat: var(--c-ink);
+  }
+
+  &[data-category="class"],
+  &[data-tab="class"] {
+    --cat: var(--c-ink);
+    --on-cat: var(--c-paper);
+  }
+}
+
+/* ---------- 섹션 ---------- */
+.programs {
+  --card: #fbfaf6;
+  --err: #b3402a;
+  padding-block: var(--sp-8);
+  font-family: var(--ff-body);
+  color: var(--c-ink);
+
+  & .programs-inner {
+    width: min(100% - var(--gutter) * 2, var(--container));
+    margin-inline: auto;
+  }
+
+  & .programs-head {
+    display: grid;
+    gap: var(--sp-3);
+    max-width: 40rem;
+    margin-bottom: var(--sp-6);
+  }
+
+  & .programs-eyebrow {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--c-coral);
+  }
+
+  & .programs-title {
+    font-family: var(--ff-display);
+    font-size: clamp(1.75rem, 4.2vw, 2.75rem);
+    font-weight: 900;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+
+    & mark {
+      color: inherit;
+      background: linear-gradient(transparent 62%, var(--c-yellow) 62%);
+    }
+  }
+
+  & .programs-lead {
+    color: var(--c-ink-soft);
+  }
+
+  & .programs-note {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-xs);
+    color: var(--c-ink-soft);
+    text-align: right;
+  }
+
+  & .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 탭 메뉴 (서가 인덱스 카드 모양) ---------- */
+.tablist {
+  display: flex;
+  gap: 4px;
+  padding-inline: var(--sp-3);
+}
+
+.tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: 3.25rem;
+  padding: 0 var(--sp-5);
+  margin-bottom: -1px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-ink-soft);
+  background-color: var(--c-paper-deep);
+  border: 1px solid var(--c-line);
+  border-top: 4px solid transparent;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    border-top-color 0.2s var(--ease);
+
+  /* 카테고리 색 점 */
+  &::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    background-color: var(--cat);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(22, 25, 43, 0.25);
+  }
+
+  &:hover {
+    color: var(--c-ink);
+    border-top-color: var(--cat);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--c-blue);
+    outline-offset: -3px;
+  }
+
+  /* 선택된 탭: 아래 패널과 한 장처럼 이어져요 */
+  &.active {
+    color: var(--c-ink);
+    background-color: var(--card, #fbfaf6);
+    border-top-color: var(--cat);
+    border-bottom-color: var(--card, #fbfaf6);
+  }
+
+  & .tab-count {
+    min-width: 1.5em;
+    padding: 0 0.4em;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    text-align: center;
+    background-color: rgba(22, 25, 43, 0.1);
+    border-radius: var(--radius-pill);
+  }
+
+  &.active .tab-count {
+    color: var(--on-cat);
+    background-color: var(--cat);
+  }
+}
+
+.tab-content {
+  display: none;
+  padding: var(--sp-6);
+  background-color: var(--card);
+  border: 1px solid var(--c-line);
+  border-radius: 0 var(--radius-md) var(--radius-md) var(--radius-md);
+  animation: panel-in 0.35s var(--ease);
+
+  &.active {
+    display: block;
+  }
+
+  & .panel-head {
+    display: grid;
+    gap: var(--sp-1);
+    margin-bottom: var(--sp-5);
+  }
+
+  & .panel-title {
+    font-family: var(--ff-display);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  & .panel-desc {
+    font-size: var(--fs-sm);
+    color: var(--c-ink-soft);
+  }
+
+  /* 결과가 0건일 때 쓰는 빈 상태 (필터 연습용) */
+  & .panel-empty {
+    padding: var(--sp-6) var(--sp-4);
+    font-size: var(--fs-sm);
+    color: var(--c-ink-soft);
+    text-align: center;
+    border: 1px dashed var(--c-line);
+    border-radius: var(--radius-md);
+  }
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 이벤트 카드 ---------- */
+.event-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.event-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "date head"
+    "date meta"
+    "date action";
+  align-items: start;
+  gap: var(--sp-2) var(--sp-4);
+  height: 100%;
+  padding: var(--sp-4);
+  background-color: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-md);
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* 날짜 도장 */
+  & .event-date {
+    grid-area: date;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 4.5rem;
+    padding: var(--sp-3) 0;
+    line-height: 1.15;
+    color: var(--on-cat);
+    background-color: var(--cat);
+    border-radius: var(--radius-sm);
+  }
+
+  & .event-month,
+  & .event-week {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+  }
+
+  & .event-day {
+    font-family: var(--ff-display);
+    font-size: 2rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & .event-head {
+    grid-area: head;
+    display: grid;
+    gap: var(--sp-1);
+    justify-items: start;
+    min-width: 0;
+  }
+
+  /* 긴 제목은 두 줄까지만 보여줘요 */
+  & .event-title {
+    display: -webkit-box;
+    overflow: hidden;
+    font-family: var(--ff-display);
+    font-size: var(--fs-lg);
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  & .event-meta {
+    grid-area: meta;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px var(--sp-3);
+    font-size: var(--fs-xs);
+    color: var(--c-ink-soft);
+
+    /* 줄이 바뀌어도 점이 줄 끝에 남지 않게, 항목마다 앞에 작은 점을 붙여요 */
+    & li::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      margin: 0 var(--sp-2) 0.15em 0;
+      vertical-align: middle;
+      background-color: currentColor;
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+  }
+
+  & .event-open {
+    grid-area: action;
+    justify-self: start;
+    margin-top: var(--sp-1);
+  }
+
+  /* 마감된 카드 */
+  &.is-closed {
+    & .event-date {
+      color: var(--c-ink-soft);
+      background-color: var(--c-paper-deep);
+    }
+
+    & .event-title {
+      color: var(--c-ink-soft);
+    }
+  }
+}
+
+/* 모집 상태 칩 (카드와 모달에서 같이 써요) */
+.event-status {
+  display: inline-block;
+  padding: 0 var(--sp-2);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.7;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+
+  &[data-state="open"] {
+    color: var(--c-blue);
+  }
+
+  &[data-state="few"] {
+    color: var(--c-ink);
+    background-color: var(--c-coral);
+    border-color: var(--c-coral);
+  }
+
+  &[data-state="closed"] {
+    color: var(--c-ink-soft);
+    background-color: var(--c-paper-deep);
+    border-color: var(--c-line);
+  }
+}
+
+/* ---------- 버튼 (이 파일 안에서만 쓰는 버튼) ---------- */
+.pbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 var(--sp-5);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  border: 2px solid var(--c-blue);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    color 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--c-yellow);
+    outline-offset: 3px;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    color: var(--c-ink-soft);
+    background-color: var(--c-paper-deep);
+    border-color: var(--c-line);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  &.pbtn-primary {
+    color: var(--c-paper);
+    background-color: var(--c-blue);
+
+    &:hover:not(:disabled) {
+      background-color: var(--c-blue-deep);
+    }
+  }
+
+  &.pbtn-ghost {
+    color: var(--c-blue);
+    background-color: transparent;
+
+    &:hover:not(:disabled) {
+      color: var(--c-paper);
+      background-color: var(--c-blue);
+    }
+  }
+}
+
+/* ---------- 이벤트 모달 (<dialog>) ---------- */
+.event-modal {
+  --card: #fbfaf6;
+  --err: #b3402a;
+  z-index: var(--z-modal, 300);
+  width: min(40rem, calc(100% - var(--sp-5)));
+  max-height: min(90dvh, 48rem);
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--ff-body);
+  color: var(--c-ink);
+  background-color: var(--c-paper);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: 0 30px 60px -20px rgba(20, 31, 87, 0.6);
+
+  &::backdrop {
+    background-color: rgba(20, 31, 87, 0.55);
+    backdrop-filter: blur(3px);
+  }
+
+  &[open] {
+    display: grid;
+    animation: modal-in 0.3s var(--ease);
+
+    &::backdrop {
+      animation: fade-in 0.3s var(--ease);
+    }
+  }
+
+  & .modal-card {
+    max-height: min(90dvh, 48rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* 머리: 카테고리 색 + 책등 줄무늬 */
+  & .modal-head {
+    position: relative;
+    display: grid;
+    gap: var(--sp-2);
+    padding: var(--sp-5) 4rem var(--sp-6) var(--sp-5);
+    color: var(--on-cat);
+    background-color: var(--cat);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.28) 0 14px,
+        rgba(0, 0, 0, 0.12) 14px 22px,
+        rgba(255, 255, 255, 0.14) 22px 40px
+      );
+    }
+  }
+
+  & .modal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  & .modal-category {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  & .modal-title {
+    font-family: var(--ff-display);
+    font-size: var(--fs-xl);
+    font-weight: 900;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  /* 닫기 버튼 (× 를 CSS로 그려요) */
+  & .modal-close {
+    position: absolute;
+    top: var(--sp-3);
+    right: var(--sp-3);
+    width: 2.5rem;
+    height: 2.5rem;
+    color: inherit;
+    background-color: rgba(255, 255, 255, 0.25);
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition:
+      transform 0.25s var(--ease),
+      background-color 0.2s var(--ease);
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 1.1rem;
+      height: 2px;
+      background-color: currentColor;
+      border-radius: 2px;
+    }
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    &::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.45);
+      transform: rotate(90deg);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--c-ink);
+      outline-offset: 2px;
+    }
+  }
+
+  /* 행사 정보 */
+  & .modal-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--sp-4);
+    padding: var(--sp-5);
+    border-bottom: 1px dashed var(--c-line);
+
+    & dt {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--c-ink-soft);
+    }
+
+    & dd {
+      margin-top: 2px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  & .modal-body {
+    display: grid;
+    gap: var(--sp-4);
+    padding: var(--sp-5);
+  }
+
+  & .modal-desc {
+    line-height: 1.8;
+  }
+
+  & .modal-notes {
+    padding: var(--sp-4);
+    background-color: var(--c-paper-deep);
+    border-radius: var(--radius-md);
+
+    & .modal-notes-title {
+      margin-bottom: var(--sp-2);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    & li {
+      position: relative;
+      padding-left: var(--sp-4);
+      font-size: var(--fs-xs);
+      line-height: 1.7;
+      color: var(--c-ink-soft);
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0.8em;
+        left: 0;
+        width: 8px;
+        height: 2px;
+        background-color: var(--c-blue);
+      }
+    }
+  }
+
+  /* 신청 폼 */
+  & .apply-form {
+    display: grid;
+    gap: var(--sp-3);
+    padding: 0 var(--sp-5) var(--sp-5);
+
+    & .apply-legend {
+      margin-bottom: var(--sp-3);
+      font-family: var(--ff-display);
+      font-size: var(--fs-lg);
+      font-weight: 700;
+    }
+
+    & .apply-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--sp-3);
+    }
+
+    & .field {
+      display: grid;
+      gap: var(--sp-1);
+      align-content: start;
+
+      &.field-wide {
+        grid-column: 1 / -1;
+      }
+
+      & label {
+        font-size: var(--fs-xs);
+        font-weight: 700;
+      }
+
+      & :is(input, select) {
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0 var(--sp-3);
+        background-color: #fff;
+        border: 2px solid var(--c-line);
+        border-radius: var(--radius-sm);
+        transition: border-color 0.2s var(--ease);
+
+        &:focus-visible {
+          outline: 3px solid var(--c-yellow);
+          border-color: var(--c-blue);
+        }
+
+        &:disabled {
+          color: var(--c-ink-soft);
+          background-color: var(--c-paper-deep);
+        }
+      }
+
+      & .field-msg {
+        display: none;
+        font-size: var(--fs-xs);
+        color: var(--err);
+      }
+
+      /* 유효성 에러 상태 */
+      &.is-error {
+        & :is(input, select) {
+          background-color: #fff6f3;
+          border-color: var(--err);
+        }
+
+        & .field-msg {
+          display: block;
+        }
+      }
+    }
+
+    /* 폼 전체 안내 문구 (성공·실패) */
+    & .form-msg {
+      min-height: 1.4em;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+
+      &.is-error {
+        color: var(--err);
+      }
+
+      &.is-success {
+        color: var(--c-blue);
+      }
+    }
+
+    /* 스크롤해도 버튼이 항상 보이게 */
+    & .modal-actions {
+      position: sticky;
+      bottom: 0;
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--sp-2);
+      padding-block: var(--sp-3);
+      background-color: var(--c-paper);
+      border-top: 1px solid var(--c-line);
+    }
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 모달이 열려 있을 때 뒤쪽 페이지가 스크롤되지 않게 (JS 없이 CSS만으로) */
+body:has(.event-modal[open]) {
+  overflow: hidden;
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 768px) {
+  .programs {
+    padding-block: var(--sp-7);
+
+    & .programs-note {
+      text-align: left;
+    }
+  }
+
+  .tab-content {
+    padding: var(--sp-5) var(--sp-4);
+  }
+
+  .event-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  /* 탭 4개를 한 줄에 꽉 채워요 */
+  .tablist {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-inline: 0;
+  }
+
+  .tab {
+    padding: 0 var(--sp-1);
+    font-size: var(--fs-xs);
+
+    & .tab-count {
+      display: none;
+    }
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .event-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "date"
+      "head"
+      "meta"
+      "action";
+
+    & .event-date {
+      flex-direction: row;
+      gap: var(--sp-2);
+      align-items: baseline;
+      justify-content: center;
+      width: fit-content;
+      min-width: 0;
+      padding: var(--sp-1) var(--sp-3);
+
+      & .event-day {
+        font-size: var(--fs-lg);
+      }
+    }
+  }
+
+  .event-modal {
+    width: calc(100% - var(--sp-4));
+
+    & .modal-head {
+      padding: var(--sp-4) 3.5rem var(--sp-5) var(--sp-4);
+    }
+
+    & :is(.modal-info, .modal-body) {
+      padding: var(--sp-4);
+    }
+
+    & .apply-form {
+      padding: 0 var(--sp-4) var(--sp-4);
+
+      & .apply-fields {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      & .modal-actions .pbtn {
+        flex: 1 1 0;
+      }
+    }
+  }
+}
+
+/* ---------- 움직임 줄이기 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tab-content,
+  .event-modal,
+  .event-modal::backdrop {
+    animation: none !important;
+  }
+
+  .tab,
+  .event-card,
+  .pbtn,
+  .modal-close {
+    transition: none !important;
+  }
+}
