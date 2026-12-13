@@ -51,7 +51,10 @@ async function runService() {
     console.log(get);
     const patch = await patchService(created.id);
     console.log(patch);
-    const dele = await deleteService(created.id);
+    const dele = await deleteService(created.id, {
+      state: "closed",
+      stateLabel: "마감",
+    });
     console.log(dele);
   } catch (err) {
     console.error(err.message);

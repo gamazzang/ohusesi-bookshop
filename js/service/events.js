@@ -1,17 +1,17 @@
 import { api } from "../api.js";
-
-export async function getServiceList(path, params) {
-  return await api.get(`${path}`, params);
+const RESOURCE = "events.json";
+export async function getServiceList(params) {
+  return await api.get(RESOURCE, params);
 }
-export async function getService(path, id) {
-  return await api.get(`${path}/${id}`);
+export async function getService(id) {
+  return await api.get(`${RESOURCE}/${id}`);
 }
-export async function createService(path, data) {
-  return await api.post(`${path}`, data);
+export async function createService(data) {
+  return await api.post(`${RESOURCE}`, data);
 }
-export async function patchService(path, id, data) {
-  return await api.patch(`${path}/${id}`, data);
+export async function patchService(id, data) {
+  return await api.patch(`${RESOURCE}/${id}`, data);
 }
-export async function deleteService(path, id) {
-  return await api.delete(`${path}/${id}`);
+export async function deleteService(id) {
+  return await api.delete(`${RESOURCE}/${id}`);
 }
