@@ -17,3 +17,12 @@ tabs.forEach((tab) => {
   };
   tab.addEventListener("click", tabContentsHandler);
 });
+
+/* 탭 메뉴 자세히보기 컨텐츠 모달 */
+//const eventOpenBtn = document.querySelectorAll(".event-open");
+//eventOpenBtn.forEach((btn) => {
+//  const btnHandler = () => {
+//    modal.showModal();
+//  };
+//  btn.addEventListener("click", btnHandler);
+//});

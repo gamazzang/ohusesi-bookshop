@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# 의존성 (나중에 npm 쓸 때)
+node_modules/
+
+# 환경 변수와 비밀 값 (API 키 등)
+.env
+.env.*
+
+# 에디터와 로그
+.vscode/
+*.log
