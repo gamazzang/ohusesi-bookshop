@@ -354,9 +354,17 @@
                 </p>
               </header>
               <div class="events-status" role="status" aria-live="polite">
-                <p class="status-msg status-loading">… 불러오는 중이에요…</p>
-                <p class="status-msg status-error">… 다시 시도 버튼 …</p>
-                <p class="status-msg status-empty">… 예정된 행사가 없어요 …</p>
+                <p class="status-msg status-loading">
+                  <span class="status-spinner" aria-hidden="true"></span>
+                  행사를 불러오는 중이에요…
+                </p>
+                <p class="status-msg status-error">
+                  행사를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.
+                  <button class="status-retry" type="button">다시 시도</button>
+                </p>
+                <p class="status-msg status-empty">
+                  지금은 예정된 행사가 없어요. 곧 새 소식으로 찾아올게요.
+                </p>
               </div>
               <div class="tabs">
                 <div class="tablist">
