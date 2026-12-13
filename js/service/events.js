@@ -12,6 +12,6 @@ export async function createService(data) {
 export async function patchService(id, data) {
   return await api.patch(`${RESOURCE}/${id}`, data);
 }
-export async function deleteService(id) {
+export async function deleteService(path, id) {
   return await api.delete(`${RESOURCE}/${id}`);
 }
